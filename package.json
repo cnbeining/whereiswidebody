@@ -1,0 +1,36 @@
+{
+  "name": "whereiswidebody",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.worker.json --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --persist-to .wrangler/state",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "backfill": "tsx scripts/backfill.ts",
+    "pages:dev": "wrangler pages dev dist --port 8788 --persist-to .wrangler/state",
+    "worker:dev": "wrangler dev -c worker/wrangler.toml --port 8787 --persist-to .wrangler/state --test-scheduled",
+    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name whereiswidebody",
+    "deploy:worker": "wrangler deploy -c worker/wrangler.toml"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.0.0"
+  }
+}

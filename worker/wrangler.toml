@@ -1,0 +1,18 @@
+name = "whereiswidebody-ingest"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "whereiswidebody-db"
+database_id = "2d2ac6a1-3158-47ad-b294-08a67c860d21"
+migrations_dir = "../migrations"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "1d484ca34ac94e4aa92065450ee08b34"
